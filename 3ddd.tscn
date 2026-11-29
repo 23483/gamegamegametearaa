@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://825tgq8my2cv"]
+
+[ext_resource type="Script" uid="uid://nymkwyf32vfl" path="res://character_body_3d.gd" id="1_mm6mo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jxej4"]
+radius = 2.0
+height = 6.5363464
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5vrav"]
+radius = 2.6103516
+height = 7.206543
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jxej4"]
+size = Vector3(14.055664, 1, 11.657715)
+
+[sub_resource type="BoxMesh" id="BoxMesh_311yx"]
+size = Vector3(14.1189575, 1.1395264, 12.885864)
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_jxej4"]
+
+[node name="Node3D" type="Node3D" unique_id=1045196201]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=712256168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8118622, 9.7536545, 0)
+script = ExtResource("1_mm6mo")
+
+[node name="CollisionPolygon3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=2000822407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2709093, 2.6027946, -1.3369207)
+shape = SubResource("CapsuleShape3D_jxej4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=77777796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2636559, 2.193059, -1.2152777)
+mesh = SubResource("CapsuleMesh_5vrav")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=568054436]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=899936112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.527832, -1.9758749, 5.3288574)
+shape = SubResource("BoxShape3D_jxej4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1498096454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.613964, -2.0594425, 4.602647)
+mesh = SubResource("BoxMesh_311yx")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1841135584]
+transform = Transform3D(0.9999061, -0.002784749, -0.013415841, 0, 0.9791291, -0.20323949, 0.0137018105, 0.20322041, 0.97903717, 8.429428, 0.79519653, 12.818237)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=825519904]
+transform = Transform3D(0.11771602, 0.7647466, -0.63348687, -0.13971531, 0.64433116, 0.7518757, 0.9831697, 0, 0.18269491, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1239297159]
+camera_attributes = SubResource("CameraAttributesPractical_jxej4")

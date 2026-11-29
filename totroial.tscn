@@ -14,25 +14,95 @@ size = Vector2(1456, 296)
 radius = 16.0
 height = 32.0
 
+[sub_resource type="Gradient" id="Gradient_7yxf1"]
+offsets = PackedFloat32Array(0, 0.083333336)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dosg4"]
+gradient = SubResource("Gradient_7yxf1")
+fill = 1
+fill_from = Vector2(0.46134022, 0.52835053)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_7cpa3"]
+diffuse_texture = SubResource("GradientTexture2D_dosg4")
+
+[sub_resource type="Curve" id="Curve_0e45y"]
+_data = [Vector2(0.0860215, 0.9107144), 0.0, 0.0, 0, 0, Vector2(0.0860315, 0.9285715), 0.0, 0.0, 0, 0, Vector2(0.5107527, 0.4642858), -1.207792, -1.207792, 0, 0, Vector2(1, 0.09821439), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_2rlgm"]
+curve = SubResource("Curve_0e45y")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bkjy1"]
+lifetime_randomness = 0.56
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 0.4
+angle_min = -291.6
+angle_max = 528.60004
+direction = Vector3(0, -1, 0)
+spread = 90.506
+initial_velocity_min = 32.68
+initial_velocity_max = 71.9
+gravity = Vector3(0, 30, 0)
+scale_min = 0.5
+color = Color(0.76862746, 0.7411765, 0.65882355, 1)
+alpha_curve = SubResource("CurveTexture_2rlgm")
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_311yx"]
 radius = 16.0
 height = 32.0
+
+[sub_resource type="Gradient" id="Gradient_p8st2"]
+offsets = PackedFloat32Array(0, 0.083333336)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sngdr"]
+gradient = SubResource("Gradient_p8st2")
+fill = 1
+fill_from = Vector2(0.46134022, 0.52835053)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_85toa"]
+diffuse_texture = SubResource("GradientTexture2D_sngdr")
+
+[sub_resource type="Curve" id="Curve_61vv2"]
+_data = [Vector2(0.0860215, 0.9107144), 0.0, 0.0, 0, 0, Vector2(0.0860315, 0.9285715), 0.0, 0.0, 0, 0, Vector2(0.5107527, 0.4642858), -1.207792, -1.207792, 0, 0, Vector2(1, 0.09821439), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_hder0"]
+curve = SubResource("Curve_61vv2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bspqe"]
+lifetime_randomness = 0.56
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 0.4
+angle_min = -291.6
+angle_max = 528.60004
+direction = Vector3(0, -1, 0)
+spread = 90.506
+initial_velocity_min = 32.68
+initial_velocity_max = 71.9
+gravity = Vector3(0, 30, 0)
+scale_min = 0.5
+color = Color(0.76862746, 0.7411765, 0.65882355, 1)
+alpha_curve = SubResource("CurveTexture_hder0")
 
 [node name="Node2D" type="Node2D" unique_id=1843753904]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1528470075]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1704010112]
-position = Vector2(448, 1148)
+position = Vector2(535, 273)
 shape = SubResource("RectangleShape2D_jxej4")
 
 [node name="HandOnGrass" type="Sprite2D" parent="StaticBody2D" unique_id=334146171]
-position = Vector2(456, 1263.75)
+position = Vector2(543, 389)
 scale = Vector2(1.2, 0.67324835)
 texture = ExtResource("1_s6fr4")
 
 [node name="p2" type="CharacterBody2D" parent="." unique_id=43797133]
-position = Vector2(232, 880)
+position = Vector2(319, 5)
 script = ExtResource("2_dymqj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="p2" unique_id=921161540]
@@ -44,17 +114,37 @@ position = Vector2(16.000013, -8.000015)
 scale = Vector2(0.07997762, 0.079977565)
 texture = ExtResource("3_3fv15")
 
+[node name="GPUParticles2D" type="GPUParticles2D" parent="p2" unique_id=1525339255]
+position = Vector2(0, 16)
+emitting = false
+amount = 20
+texture = SubResource("CanvasTexture_7cpa3")
+lifetime = 0.63
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_bkjy1")
+
 [node name="nope" type="CharacterBody2D" parent="." unique_id=2067469167]
 script = ExtResource("4_7yxf1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="nope" unique_id=770459614]
-position = Vector2(370, 906)
+position = Vector2(457, 31)
 shape = SubResource("CapsuleShape2D_311yx")
 
 [node name="Icon" type="Sprite2D" parent="nope" unique_id=581086317]
-position = Vector2(370, 906)
+position = Vector2(457, 31)
 scale = Vector2(0.28125, 0.28125)
 texture = ExtResource("4_3fv15")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="nope" unique_id=129053670]
+position = Vector2(0, 16)
+emitting = false
+amount = 20
+texture = SubResource("CanvasTexture_85toa")
+lifetime = 0.63
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_bspqe")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1555330115 node_paths=PackedStringArray("nope", "p2")]
 position = Vector2(352, 128)
