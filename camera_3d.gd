@@ -13,4 +13,4 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 	placement = player.global_position
-	global_position = placement + Vector3(0, 6, 8)
+	global_position = placement + Vector3(0, 10, 15)
