@@ -21,8 +21,6 @@ GameData="*uid://dbe2p8ej1e5td"
 
 [display]
 
-window/size/viewport_width=1500
-window/size/viewport_height=1000
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/vsync/vsync_mode=0

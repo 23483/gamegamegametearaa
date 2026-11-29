@@ -24,10 +24,10 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.z = direction.z * SPEED
 		velocity.x = direction.x * SPEED
-		print("x")
-		print(input_dir.x)
-		print("y")
-		print(input_dir.y)
+		#print("x")
+		#print(input_dir.x)
+		#print("y")
+		#print(input_dir.y)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
