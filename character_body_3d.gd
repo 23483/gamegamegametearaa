@@ -24,17 +24,31 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.z = direction.z * SPEED
 		velocity.x = direction.x * SPEED
-		print(velocity)
+		print("x")
+		print(input_dir.x)
+		print("y")
+		print(input_dir.y)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 	
 	if input_dir.x == 1:
 		spin.rotation_degrees.y = 90
-	if input_dir.x == -1:
+	else: if input_dir.x == -1:
 		spin.rotation_degrees.y = 270
-	if input_dir.y == 1:
+	else: if input_dir.y == 1:
 		spin.rotation_degrees.y = 0
-	if input_dir.y == -1:
+	else: if input_dir.y == -1:
 		spin.rotation_degrees.y = 180
+	else: if input_dir.y > 0.7 and input_dir.x > 0.7:
+		spin.rotation_degrees.y = 45
+	else: if input_dir.y > 0.7 and input_dir.x < -0.7:
+		spin.rotation_degrees.y = 315
+	else: if input_dir.y < -0.7 and input_dir.x > 0.7:
+		spin.rotation_degrees.y = 135
+	else: if input_dir.y < -0.7 and input_dir.x < -0.7:
+		spin.rotation_degrees.y = 225
+	else:
+		spin.rotation_degrees.y -= 1
+		spin.rotation_degrees.y += 1
 	move_and_slide()
