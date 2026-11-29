@@ -13,7 +13,7 @@ func _process(delta: float) -> void:
 
 func _on_play_pressed() -> void:
 	GameData.skip_tutorial = false
-	get_tree().change_scene_to_file("res://the assets/world.tscn")
+	get_tree().change_scene_to_file("res://3ddd.tscn")
 
 
 func _on_buttquiton_pressed() -> void:

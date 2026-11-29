@@ -1,10 +1,13 @@
 extends CharacterBody3D
 
 @onready var spin: MeshInstance3D = $MeshInstance3D
-const SPEED = 25.0
+var SPEED = 25.0
 const JUMP_VELOCITY = 20
 var spiny = Vector3(1, 0, 0)
 var spiny2 = Vector3(-1, 0, 0)
+
+var dash = true
+var time = 0
 func _physics_process(delta: float) -> void:
 	
 
@@ -12,6 +15,22 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta * 2.5
 
+	if is_on_floor() and time > 2:
+		dash = true
+		time = 0
+	
+	if not dash:
+		time += delta
+	if time > 0.2:
+		SPEED = 25
+	if Input.is_action_just_pressed("esc"):
+		get_tree().change_scene_to_file("res://main_menu.tscn")
+	
+	if Input.is_action_just_pressed("sadh") and dash:
+		SPEED = 100
+		dash = false
+
+		
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY

@@ -29,10 +29,15 @@ offset_bottom = 135.0
 theme_override_font_sizes/font_size = 27
 text = "Controls
 esc = main menu
-wad = godot player
-arrow keys = watergirl player
+wasd = move
+e = dash
 
 main menuing doesnt save your place btw, 
-it kinda resets the lvl"
+it kinda resets the lvl
+and u gotta be moving for the dash to work
+
+
+
+to regain your dash wait 2 seconds and touch the ground"
 
 [connection signal="pressed" from="return" to="." method="_on_return_pressed"]
