@@ -38,6 +38,6 @@ and u gotta be moving for the dash to work
 
 
 
-to regain your dash wait 2 seconds and touch the ground"
+to regain your dash wait 1.2 seconds and touch the ground"
 
 [connection signal="pressed" from="return" to="." method="_on_return_pressed"]

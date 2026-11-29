@@ -15,7 +15,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta * 2.5
 
-	if is_on_floor() and time > 2:
+	if is_on_floor() and time > 1.2:
 		dash = true
 		time = 0
 	

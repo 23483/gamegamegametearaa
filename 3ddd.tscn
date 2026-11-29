@@ -5,12 +5,16 @@
 [ext_resource type="Script" uid="uid://ci2s1s7o6ipdl" path="res://camera_3d.gd" id="2_kcsau"]
 [ext_resource type="Texture2D" uid="uid://l6fkcdvmvgwl" path="res://the assets/hand-on-grass.jpeg" id="3_8jjnc"]
 [ext_resource type="Texture2D" uid="uid://ci2jaicyeay8q" path="res://the assets/box.png" id="5_odlno"]
+[ext_resource type="Script" uid="uid://by5m6jqhgrrvy" path="res://directional_light_3d.gd" id="6_8h5mr"]
 [ext_resource type="Texture2D" uid="uid://cifntiivufuqr" path="res://the assets/coree.jpg" id="6_e13si"]
 [ext_resource type="Script" uid="uid://bkhptregwv8kx" path="res://area_3d.gd" id="6_gujrn"]
 [ext_resource type="Script" uid="uid://b5jp04ygqckdk" path="res://label.gd" id="8_a6d2g"]
 [ext_resource type="Script" uid="uid://cm02w1ufmw7dx" path="res://diedd.gd" id="9_a6d2g"]
 [ext_resource type="Script" uid="uid://cj2me1dl3t27w" path="res://static_body_3d_2.gd" id="10_ixu2r"]
 [ext_resource type="Texture2D" uid="uid://2s60c4v5hh0" path="res://the assets/spinniy.jpg" id="11_8mn0p"]
+[ext_resource type="Texture2D" uid="uid://cosdawvwllyb7" path="res://the assets/dirt.webp" id="12_pkww6"]
+[ext_resource type="Script" uid="uid://tuc0ds1yyvn5" path="res://finsh.gd" id="13_tgfwc"]
+[ext_resource type="Texture2D" uid="uid://0tpry0i40pjh" path="res://the assets/flag.jpg" id="14_8h5mr"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jxej4"]
 radius = 2.0
@@ -44,7 +48,7 @@ size = Vector3(18, 12, 8)
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_jxej4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_311yx"]
-size = Vector3(169, 111, 12)
+size = Vector3(417, 111, 12)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_jxej4"]
 radius = 3.0
@@ -67,6 +71,21 @@ size = Vector3(48, 2, 20)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ixu2r"]
 albedo_texture = ExtResource("11_8mn0p")
+
+[sub_resource type="BoxMesh" id="BoxMesh_wr60s"]
+size = Vector3(48, 10, 35.635742)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pv3gu"]
+albedo_texture = ExtResource("12_pkww6")
+
+[sub_resource type="BoxMesh" id="BoxMesh_pa1jj"]
+size = Vector3(51, 12, 35)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0gdhc"]
+albedo_texture = ExtResource("14_8h5mr")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pv3gu"]
+size = Vector3(51, 15, 34)
 
 [node name="Node3D" type="Node3D" unique_id=1045196201]
 
@@ -118,6 +137,15 @@ surface_material_override/0 = SubResource("StandardMaterial3D_3towl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256.5, 22.024124, 16.657715)
 shape = SubResource("BoxShape3D_jxej4")
 
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="StaticBody3D" unique_id=1484618327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.5545, 22.940557, 16.659714)
+mesh = SubResource("BoxMesh_311yx")
+surface_material_override/0 = SubResource("StandardMaterial3D_3towl")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="StaticBody3D" unique_id=862570209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.5, 23.024124, 16.657715)
+shape = SubResource("BoxShape3D_jxej4")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=899936112]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, -1.9758749, 16.657715)
 shape = SubResource("BoxShape3D_jxej4")
@@ -137,8 +165,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 122.5, 0.5, 3.4999998)
 shape = SubResource("BoxShape3D_3towl")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=825519904]
-transform = Transform3D(0.11771602, 0.7647466, -0.63348687, -0.13971531, 0.64433116, 0.7518757, 0.9831697, 0, 0.18269491, 0, 0, 0)
+transform = Transform3D(-0.10448751, 0.8203071, 0.56229764, 0.5892346, -0.40441075, 0.6994671, 0.8011772, 0.40441078, -0.4410975, 0, -1, 2)
+rotation_edit_mode = 2
 shadow_enabled = true
+script = ExtResource("6_8h5mr")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1239297159]
 camera_attributes = SubResource("CameraAttributesPractical_jxej4")
@@ -146,11 +176,11 @@ camera_attributes = SubResource("CameraAttributesPractical_jxej4")
 [node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=524115331]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=191648080]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 84, 53, -8.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 208, 53, -8.5)
 shape = SubResource("BoxShape3D_311yx")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D3" unique_id=694093411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 53, 41.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 208, 53, 41.5)
 shape = SubResource("BoxShape3D_311yx")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=74090536]
@@ -162,6 +192,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 16, 6)
 shape = SubResource("SphereShape3D_jxej4")
 
 [node name="thingyy" type="MeshInstance3D" parent="Area3D" unique_id=471630191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 16, 6)
+mesh = SubResource("CapsuleMesh_jxej4")
+surface_material_override/0 = SubResource("StandardMaterial3D_pa1jj")
+
+[node name="Area3D3" type="Area3D" parent="." unique_id=663264273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 292, 13, 3)
+script = ExtResource("6_gujrn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D3" unique_id=1938971843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 16, 6)
+shape = SubResource("SphereShape3D_jxej4")
+
+[node name="thingyy" type="MeshInstance3D" parent="Area3D3" unique_id=1505523101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 16, 6)
 mesh = SubResource("CapsuleMesh_jxej4")
 surface_material_override/0 = SubResource("StandardMaterial3D_pa1jj")
@@ -198,6 +241,47 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 15.5)
 mesh = SubResource("BoxMesh_wrrg6")
 surface_material_override/0 = SubResource("StandardMaterial3D_ixu2r")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2115523030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, -7.5, 17.317871)
+mesh = SubResource("BoxMesh_wr60s")
+surface_material_override/0 = SubResource("StandardMaterial3D_pv3gu")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=411880849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.5, -1.5, 17.317871)
+mesh = SubResource("BoxMesh_wr60s")
+surface_material_override/0 = SubResource("StandardMaterial3D_pv3gu")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1085175180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165.5, -0.5, 17.317871)
+mesh = SubResource("BoxMesh_wr60s")
+surface_material_override/0 = SubResource("StandardMaterial3D_pv3gu")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=1689344393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 256.5, 16.5, 17.317871)
+mesh = SubResource("BoxMesh_wr60s")
+surface_material_override/0 = SubResource("StandardMaterial3D_pv3gu")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1851908315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 333.5, 17.5, 17.317871)
+mesh = SubResource("BoxMesh_wr60s")
+surface_material_override/0 = SubResource("StandardMaterial3D_pv3gu")
+
+[node name="finsh" type="Area3D" parent="." unique_id=1685737835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 358, 24, 0)
+script = ExtResource("13_tgfwc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="finsh" unique_id=1700409108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, -5.5, 17)
+mesh = SubResource("BoxMesh_pa1jj")
+surface_material_override/0 = SubResource("StandardMaterial3D_0gdhc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="finsh" unique_id=1183631992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, -6, 16.5)
+shape = SubResource("BoxShape3D_pv3gu")
+
 [connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area3D" to="CanvasLayer/Label" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Area3D3" to="CanvasLayer/Label" method="_on_area_3d_body_entered"]
+[connection signal="body_entered" from="Area3D3" to="Area3D3" method="_on_body_entered"]
 [connection signal="body_entered" from="Area3D2" to="Area3D2" method="_on_body_entered"]
+[connection signal="body_entered" from="finsh" to="finsh" method="_on_body_entered"]

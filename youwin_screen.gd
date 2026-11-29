@@ -21,7 +21,7 @@ func _on_buttonquit_3_pressed() -> void:
 
 
 func _on_again_pressed() -> void:
-	get_tree().change_scene_to_file("res://the assets/world.tscn") # Replace with function body.
+	get_tree().change_scene_to_file("res://3ddd.tscn") # Replace with function body.
 
 
 func _on_main_pressed() -> void:
