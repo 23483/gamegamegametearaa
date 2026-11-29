@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="ga,m3egMWGAMW"
-run/main_scene="uid://cwhqh3r6t804t"
+run/main_scene="uid://825tgq8my2cv"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://the assets/icon.svg"
 

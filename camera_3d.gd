@@ -12,6 +12,5 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-	#placement = player.global_position
-	#global_position = placement + Vector3(0, 5, 5)
-	#rotation.y += delta
+	placement = player.global_position
+	global_position = placement + Vector3(0, 6, 8)

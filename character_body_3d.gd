@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@onready var spin: CharacterBody3D = $CharacterBody3D
+@onready var spin: MeshInstance3D = $MeshInstance3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var spiny = Vector3(1, 0, 0)
@@ -20,17 +20,21 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "w", "s")
-	var direction := (transform.basis * Vector3(0, input_dir.x, input_dir.y)).normalized()
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		velocity.z = direction.z * SPEED
 		velocity.x = direction.x * SPEED
-		print(direction)
+		print(velocity)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 	
 	if input_dir.x == 1:
-		rotation.y += -delta
+		spin.rotation_degrees.y = 90
 	if input_dir.x == -1:
-		rotation.y += delta
+		spin.rotation_degrees.y = 270
+	if input_dir.y == 1:
+		spin.rotation_degrees.y = 0
+	if input_dir.y == -1:
+		spin.rotation_degrees.y = 180
 	move_and_slide()
